@@ -92,8 +92,8 @@ const education = [
   {
     degree: "MS Business Analytics",
     school: "Fox School of Business, Temple University",
-    period: "2025–2026",
-    detail: "GPA: 3.78 · Expected December 2026",
+    period: "2025–2027",
+    detail: "GPA: 3.82 · Expected May 2027",
     courses: "Statistical Learning, ML, Time-Series, Optimization, Monte Carlo Simulation, Decision Models",
   },
   {

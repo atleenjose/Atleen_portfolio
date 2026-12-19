@@ -1,156 +1,97 @@
 import Link from "next/link";
+import Image from "next/image";
 import Header from "@/components/Header";
+
+const dashboards = [
+  {
+    slug: "enrollment-intelligence",
+    title: "Student Enrollment Intelligence",
+    summary: "Understand enrollment trends and predict student outcomes.",
+    category: "Power BI · Education analytics",
+    metric: "4,424",
+    label: "Student records",
+    image: "/images/PowerBI Dashboard Screenshot.png",
+    link: "",
+    theme: "cyan",
+  },
+  {
+    slug: "sales-quantity",
+    title: "Sales Quantity Analysis",
+    summary: "Compare sales patterns, seasonality and year over year performance.",
+    category: "Tableau · Sales analytics",
+    metric: "2022 / 2023",
+    label: "Two years of sales data",
+    image: "",
+    link: "https://public.tableau.com/app/profile/atleen.jose/viz/SalesQuantity20222023Analysis/Dashboard1#1",
+    theme: "blue",
+  },
+  {
+    slug: "chatbot-analytics",
+    title: "AI Model Performance",
+    summary: "Explore AI spend, token usage and model performance.",
+    category: "Tableau · AI analytics",
+    metric: "500 sessions",
+    label: "18 countries · 3 user tiers",
+    image: "",
+    link: "https://public.tableau.com/views/Advancedchartsmockdata/Dashboard1?:language=en-US&publish=yes&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link",
+    theme: "violet",
+  },
+  {
+    slug: "credit-card-retention",
+    title: "Credit Card Customer Retention",
+    summary: "Identify the behavioural and demographic factors associated with churn.",
+    category: "Tableau · Customer analytics",
+    metric: "Retention",
+    label: "Customer segments and attrition",
+    image: "",
+    link: "https://public.tableau.com/app/profile/atleen.jose/viz/CreditCardRetentionAnalysis/Dashboard1#1",
+    theme: "pink",
+  },
+];
 
 export default function AnalyticsPage() {
   return (
-    <div className="bg-black text-white min-h-screen">
+    <div className="portfolio directory-page">
       <Header />
-
-      <section className="px-6 pt-28 pb-24">
-        <div className="max-w-6xl mx-auto">
-
-          <div className="mb-14">
-            <p className="text-xs text-gray-500 uppercase tracking-widest mb-2">Power BI · Tableau · SQL</p>
-            <h1 className="text-5xl font-bold mb-4 text-gray-100">Analytics Dashboards</h1>
-            <p className="text-gray-400 text-lg max-w-2xl">
-              Stakeholder-focused dashboards translating business questions into KPIs, dimensions, and decision-ready visualizations.
-            </p>
-          </div>
-
-          <div className="space-y-6">
-
-            {/* Dashboard 1 */}
-            <div className="bg-neutral-900/50 border border-white/10 rounded-2xl p-8 hover:border-white/25 transition-all group">
-              <div className="flex items-start justify-between gap-6 flex-wrap">
-                <div className="flex-1 min-w-0">
-                  <div className="flex flex-wrap gap-2 mb-3">
-                    <span className="text-xs text-gray-400 bg-white/5 border border-white/10 rounded-md px-2 py-0.5">Power BI</span>
-                    <span className="text-xs text-gray-400 bg-white/5 border border-white/10 rounded-md px-2 py-0.5">Education Analytics</span>
-                    <span className="text-xs text-gray-400 bg-white/5 border border-white/10 rounded-md px-2 py-0.5">Dropout Risk</span>
+      <main className="shell directory-shell">
+        <section className="subhero">
+          <Link href="/#work" className="back">← Selected work</Link>
+          <p className="eyebrow">Business intelligence</p>
+          <h1>Analytics dashboards</h1>
+          <p className="lead">Interactive reporting, business insights and predictive analytics.</p>
+        </section>
+        <section className="directory-grid" aria-label="Dashboards">
+          {dashboards.map(dashboard => (
+            <article key={dashboard.slug} className={"projectcard directory-card accent-"+dashboard.theme}>
+              <div className={"projectvisual directory-visual visual-"+dashboard.theme+(dashboard.image?" imagevisual":"")}>
+                {dashboard.image ? (
+                  <Image src={dashboard.image} alt="Student enrollment intelligence dashboard" width={2894} height={1646}/>
+                ) : (
+                  <div className="directory-metric">
+                    <div className="visualtitle">{dashboard.category}</div>
+                    <div className="bigmetric">{dashboard.metric}</div>
+                    <p>{dashboard.label}</p>
+                    {dashboard.slug === "sales-quantity" && <div className="agentflow"><span>2022</span><span>Compare</span><span>2023</span></div>}
+                    {dashboard.slug === "chatbot-analytics" && <div className="agentflow"><span>GPT-4</span><span>Claude 3</span><span>Gemini Pro</span></div>}
+                    {dashboard.slug === "credit-card-retention" && <div className="agentflow"><span>Profile</span><span>Compare</span><span>Retain</span></div>}
                   </div>
-                  <h2 className="text-2xl font-semibold mb-3 text-gray-100">Student Enrollment Intelligence</h2>
-                  <p className="text-gray-400 leading-relaxed max-w-2xl text-sm">
-                    End-to-end analytics project analyzing dropout risk across 4,424 university students. Built on a PostgreSQL star schema with KPIs across age, gender, scholarship status, and academic performance. Paired with a Random Forest model achieving 90% accuracy in predicting student outcomes.
-                  </p>
-                </div>
-                <div className="flex gap-3 shrink-0 flex-wrap">
-                  <Link
-                    href="/analytics/enrollment-intelligence"
-                    className="px-4 py-2 bg-white text-black rounded-xl text-sm font-medium hover:bg-gray-200 transition"
-                  >
-                    View details
-                  </Link>
+                )}
+              </div>
+              <div className="cardbody">
+                <p className="eyebrow">{dashboard.category}</p>
+                <h3>{dashboard.title}</h3>
+                <p>{dashboard.summary}</p>
+                <div className="directory-actions">
+                  <Link href={"/analytics/"+dashboard.slug} className="btn primary">View dashboard →</Link>
+                  {dashboard.link && <a href={dashboard.link} target="_blank" rel="noopener noreferrer" className="btn">Tableau →</a>}
                 </div>
               </div>
-            </div>
-
-            {/* Dashboard 2 */}
-            <div className="bg-neutral-900/50 border border-white/10 rounded-2xl p-8 hover:border-white/25 transition-all group">
-              <div className="flex items-start justify-between gap-6 flex-wrap">
-                <div className="flex-1 min-w-0">
-                  <div className="flex flex-wrap gap-2 mb-3">
-                    <span className="text-xs text-gray-400 bg-white/5 border border-white/10 rounded-md px-2 py-0.5">Tableau</span>
-                    <span className="text-xs text-gray-400 bg-white/5 border border-white/10 rounded-md px-2 py-0.5">Sales Analytics</span>
-                    <span className="text-xs text-gray-400 bg-white/5 border border-white/10 rounded-md px-2 py-0.5">Time-Series</span>
-                  </div>
-                  <h2 className="text-2xl font-semibold mb-3 text-gray-100">Sales Quantity Analysis (2022–2023)</h2>
-                  <p className="text-gray-400 leading-relaxed max-w-2xl text-sm">
-                    Comparative analysis of sales quantity trends across two years, highlighting growth patterns, seasonality, and performance shifts. Supports inventory planning and strategic decision-making.
-                  </p>
-                </div>
-                <div className="flex gap-3 shrink-0 flex-wrap">
-                  <a
-                    href="https://public.tableau.com/app/profile/atleen.jose/viz/SalesQuantity20222023Analysis/Dashboard1#1"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-4 py-2 border border-white/20 text-sm text-gray-300 rounded-xl hover:border-white/40 hover:text-white transition"
-                  >
-                    Tableau ↗
-                  </a>
-                  <Link
-                    href="/analytics/sales-quantity"
-                    className="px-4 py-2 bg-white text-black rounded-xl text-sm font-medium hover:bg-gray-200 transition"
-                  >
-                    View details
-                  </Link>
-                </div>
-              </div>
-            </div>
-
-            {/* Dashboard 3 */}
-            <div className="bg-neutral-900/50 border border-white/10 rounded-2xl p-8 hover:border-white/25 transition-all group">
-              <div className="flex items-start justify-between gap-6 flex-wrap">
-                <div className="flex-1 min-w-0">
-                  <div className="flex flex-wrap gap-2 mb-3">
-                    <span className="text-xs text-gray-400 bg-white/5 border border-white/10 rounded-md px-2 py-0.5">Tableau</span>
-                    <span className="text-xs text-gray-400 bg-white/5 border border-white/10 rounded-md px-2 py-0.5">AI Analytics</span>
-                    <span className="text-xs text-gray-400 bg-white/5 border border-white/10 rounded-md px-2 py-0.5">Cost Optimization</span>
-                  </div>
-                  <h2 className="text-2xl font-semibold mb-3 text-gray-100">Chatbot Analytics - AI Model Performance</h2>
-                  <p className="text-gray-400 leading-relaxed max-w-2xl text-sm">
-                    Advanced analytics dashboard tracking 500 AI chatbot sessions across GPT-4, Claude 3, and Gemini Pro spanning 18 countries and three user tiers. Surfaces cost efficiency, token usage patterns, geographic demand, and model performance to support smarter AI spend decisions.
-                  </p>
-                </div>
-                <div className="flex gap-3 shrink-0 flex-wrap">
-                  <a
-                    href="https://public.tableau.com/views/Advancedchartsmockdata/Dashboard1?:language=en-US&publish=yes&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-4 py-2 border border-white/20 text-sm text-gray-300 rounded-xl hover:border-white/40 hover:text-white transition"
-                  >
-                    Tableau ↗
-                  </a>
-                  <Link
-                    href="/analytics/chatbot-analytics"
-                    className="px-4 py-2 bg-white text-black rounded-xl text-sm font-medium hover:bg-gray-200 transition"
-                  >
-                    View details
-                  </Link>
-                </div>
-              </div>
-            </div>
-
-            {/* Dashboard 4 */}
-            <div className="bg-neutral-900/50 border border-white/10 rounded-2xl p-8 hover:border-white/25 transition-all group">
-              <div className="flex items-start justify-between gap-6 flex-wrap">
-                <div className="flex-1 min-w-0">
-                  <div className="flex flex-wrap gap-2 mb-3">
-                    <span className="text-xs text-gray-400 bg-white/5 border border-white/10 rounded-md px-2 py-0.5">Tableau</span>
-                    <span className="text-xs text-gray-400 bg-white/5 border border-white/10 rounded-md px-2 py-0.5">Customer Analytics</span>
-                    <span className="text-xs text-gray-400 bg-white/5 border border-white/10 rounded-md px-2 py-0.5">Churn Analysis</span>
-                  </div>
-                  <h2 className="text-2xl font-semibold mb-3 text-gray-100">Credit Card Customer Retention</h2>
-                  <p className="text-gray-400 leading-relaxed max-w-2xl text-sm">
-                    Retention-focused dashboard comparing customers who churn with those who stay, highlighting behavioral and demographic drivers of attrition. Enables proactive retention strategies by identifying high-risk customer segments.
-                  </p>
-                </div>
-                <div className="flex gap-3 shrink-0 flex-wrap">
-                  <a
-                    href="https://public.tableau.com/app/profile/atleen.jose/viz/CreditCardRetentionAnalysis/Dashboard1#1"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-4 py-2 border border-white/20 text-sm text-gray-300 rounded-xl hover:border-white/40 hover:text-white transition"
-                  >
-                    Tableau ↗
-                  </a>
-                  <Link
-                    href="/analytics/credit-card-retention"
-                    className="px-4 py-2 bg-white text-black rounded-xl text-sm font-medium hover:bg-gray-200 transition"
-                  >
-                    View details
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-10">
-            <Link href="/" className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-white transition">
-              ← Back to home
-            </Link>
-          </div>
-        </div>
-      </section>
+            </article>
+          ))}
+        </section>
+        <div className="actions"><Link href="/#work" className="textlink">← Back to selected work</Link></div>
+      </main>
+      <footer className="footer"><div className="shell footerinner"><span>© 2026 Atleen Jose</span><a href="https://public.tableau.com/app/profile/atleen.jose/vizzes">Tableau Public</a></div></footer>
     </div>
   );
 }
