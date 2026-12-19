@@ -22,6 +22,7 @@ export default function Header() {
           <Link href="/#work" className="px-3 py-1.5 text-sm text-gray-400 hover:text-white transition rounded-lg hover:bg-white/5">
             Work
           </Link>
+          <Link href="/#profile" className="px-3 py-1.5 text-sm text-gray-400 hover:text-white transition rounded-lg hover:bg-white/5">Profile</Link>
           <Link href="/credentials" className="px-3 py-1.5 text-sm text-gray-400 hover:text-white transition rounded-lg hover:bg-white/5">
             Credentials
           </Link>
@@ -57,6 +58,7 @@ export default function Header() {
         <div className="md:hidden border-t border-white/10 bg-black/95 px-6 py-4 flex flex-col gap-2">
           <Link href="/" onClick={() => setMenuOpen(false)} className="py-2 text-sm text-gray-300 hover:text-white transition">Home</Link>
           <Link href="/#work" onClick={() => setMenuOpen(false)} className="py-2 text-sm text-gray-300 hover:text-white transition">Work</Link>
+          <Link href="/#profile" onClick={() => setMenuOpen(false)} className="py-2 text-sm text-gray-300 hover:text-white transition">Profile</Link>
           <Link href="/credentials" onClick={() => setMenuOpen(false)} className="py-2 text-sm text-gray-300 hover:text-white transition">Credentials</Link>
           <Link href="/#contact" onClick={() => setMenuOpen(false)} className="py-2 text-sm text-gray-300 hover:text-white transition">Contact</Link>
           <a href="/Resume_AtleenJose.pdf" target="_blank" rel="noopener noreferrer" className="py-2 text-sm text-white font-medium">Resume ↗</a>
