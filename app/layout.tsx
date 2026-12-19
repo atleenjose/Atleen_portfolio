@@ -1,22 +1,12 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import "./portfolio.css";
 import { Analytics } from "@vercel/analytics/next";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "Atleen Jose - Business Intelligence & Analytics",
+  title: "Atleen Jose | Data, AI & Software Engineering",
   description:
-    "Portfolio of Atleen Jose - Graduate student in Business Analytics at Temple University. Specializing in data pipelines, analytics dashboards, AI/NLP systems, and business intelligence.",
+    "Portfolio of Atleen Jose, software engineer and MS Business Analytics student at Temple University. Conversational AI, LLM applications, data pipelines and business analytics.",
   keywords: [
     "Business Intelligence",
     "Data Analytics",
@@ -30,7 +20,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Atleen Jose" }],
   openGraph: {
-    title: "Atleen Jose - Business Intelligence & Analytics",
+    title: "Atleen Jose | Data, AI & Software Engineering",
     description:
       "Data pipelines, analytics dashboards, AI/NLP systems, and business intelligence. Graduate student at Temple University Fox School of Business.",
     url: "https://atleenportfolio1.vercel.app",
@@ -39,7 +29,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Atleen Jose - Business Intelligence & Analytics",
+    title: "Atleen Jose | Data, AI & Software Engineering",
     description:
       "Data pipelines, analytics dashboards, AI/NLP systems, and business intelligence.",
   },
@@ -53,7 +43,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} bg-black text-gray-200 antialiased`}
+        className="bg-black text-gray-200 antialiased"
       >
         {children}
         <Analytics />
