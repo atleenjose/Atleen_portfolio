@@ -1,27 +1,16 @@
+import Header from "@/components/Header";
 import Link from "next/link";
 
 export default function IndustryProjects() {
   return (
 <div className="portfolio">
-<header className="nav">
-<div className="shell navinner">
-<Link href="/" className="wordmark"><span className="monogram" aria-hidden="true">aj</span> Atleen Jose</Link>
-<nav className="navlinks" aria-label="Main navigation">
-<Link href="/#work">Work</Link>
-<Link href="/#profile">Profile</Link>
-<Link href="/#experience">Experience</Link>
-<Link href="/credentials">Credentials</Link>
-<Link href="/#contact">Contact</Link>
-<a className="navresume" href="/Resume_AtleenJose.pdf" target="_blank" rel="noopener noreferrer">Resume →</a>
-</nav>
-</div>
-</header>
+<Header fixed={false} />
 <main className="shell">
 <section className="subhero">
 <Link className="back" href="/#work">← Back to selected work</Link>
 <p className="eyebrow">Industry experience · Sinergia Media Labs</p>
-<h1>Conversational AI, voice and intelligent backend systems.</h1>
-<p className="lead">A technical overview of the systems I contributed to as a software engineer. The main platform connected conversational channels with knowledge retrieval, workflow automation and operational analytics.</p>
+<h1>Conversational AI systems</h1>
+<p className="lead">Production conversational systems connecting voice, chat, knowledge retrieval and automation.</p>
 <div className="info">
 <div><b>Role</b><span>Software Engineer</span>
 </div>
@@ -40,7 +29,7 @@ export default function IndustryProjects() {
 </section>
 <section className="case" id="voice">
 <h2>Voice AI and multilingual channels</h2>
-<p>The platform supported conversational experiences across multiple channels. The voice workflow connected telephony events and speech recognition with conversational state and response delivery.</p>
+<p>Speech recognition, conversation state and spoken responses.</p>
 <div className="arch">
 <div className="archlabel">Conceptual voice processing flow</div>
 <div className="archrow">
@@ -62,22 +51,22 @@ export default function IndustryProjects() {
 <article className="projectcard">
 <h3>Speech recognition and spoken responses</h3>
 <p>Voice integration using telephony webhooks.</p>
-<ul>
+<details className="detailtoggle"><summary>Technical details</summary><ul>
 <li>Received recognized speech through Vonage/Nexmo Voice API callbacks and converted spoken input into text for downstream processing.</li>
 <li>Sent responses back as spoken audio using telephony text to speech instructions, including SSML where configured.</li>
 <li>Maintained conversation turns, supported keypad input, and handled silence, retries and fallback behavior.</li>
-</ul>
+</ul></details>
 <div className="tags"><span className="tag">Vonage Voice API</span><span className="tag">Dialogflow CX</span><span className="tag">Python</span><span className="tag">Redis</span>
 </div>
 </article>
 <article className="projectcard">
 <h3>WhatsApp and multilingual chat</h3>
 <p>Channel integrations with contextual conversation handling.</p>
-<ul>
+<details className="detailtoggle"><summary>Technical details</summary><ul>
 <li>Worked with Twilio and other WhatsApp integrations, template messages and session identifiers.</li>
 <li>Detected user language, translated messages where required and routed requests into Dialogflow CX.</li>
 <li>Supported web, Slack and email channel workflows alongside WhatsApp. Human escalation and transcript retrieval provided continuity across automated and human support.</li>
-</ul>
+</ul></details>
 <div className="tags"><span className="tag">Twilio</span><span className="tag">Google Cloud Translation</span><span className="tag">WebSocket</span>
 </div>
 </article>
@@ -85,7 +74,7 @@ export default function IndustryProjects() {
 </section>
 <section className="case" id="retrieval">
 <h2>Search, retrieval and LLM applications</h2>
-<p>Several workflows used vector search, contextual prompting and knowledge retrieval to answer questions from approved content rather than relying only on predefined intents.</p>
+<p>Semantic search and grounded responses over indexed content.</p>
 <div className="arch">
 <div className="archlabel">Conceptual retrieval flow</div>
 <div className="archrow">
@@ -104,44 +93,44 @@ export default function IndustryProjects() {
 <article className="projectcard">
 <h3>Semantic retrieval</h3>
 <p>Built around document or FAQ similarity search.</p>
-<ul>
+<details className="detailtoggle"><summary>Technical details</summary><ul>
 <li>Used Haystack embedding retrievers and dense passage retrieval, with metadata filtering, top k results and score thresholds.</li>
 <li>Worked with Sentence Transformer and DPR encoders in different retrieval workflows, including 384 and 768 dimension embeddings. Local model assets included all-MiniLM-L6-v2.</li>
 <li>Used extractive question answering and FAQ retrieval. One document workflow used 200 word chunks with a 10 word overlap.</li>
-</ul>
+</ul></details>
 <div className="tags"><span className="tag">Haystack</span><span className="tag">Sentence Transformers</span><span className="tag">DPR</span><span className="tag">Elasticsearch</span>
 </div>
 </article>
 <article className="projectcard">
 <h3>Web and conversational RAG</h3>
 <p>Retrieval from indexed website content.</p>
-<ul>
+<details className="detailtoggle"><summary>Technical details</summary><ul>
 <li>Ingested pages from sitemaps and allowed domains, extracted text, chunked content and indexed embeddings in Elasticsearch.</li>
 <li>Integrated OpenAI text-embedding-ada-002 and LangChain conversational retrieval with configured prompts and limited conversation history.</li>
 <li>Returned relevant sources, used uncertainty instructions and evaluated responses where applicable.</li>
-</ul>
+</ul></details>
 <div className="tags"><span className="tag">OpenAI</span><span className="tag">LangChain</span><span className="tag">Elasticsearch</span><span className="tag">Redis</span>
 </div>
 </article>
 <article className="projectcard">
 <h3>Transcript search</h3>
 <p>Semantic search over indexed video transcripts.</p>
-<ul>
+<details className="detailtoggle"><summary>Technical details</summary><ul>
 <li>Retrieved relevant transcript segments through vector similarity search and returned associated video links.</li>
 <li>Connected search responses to the conversational webhook.</li>
 <li>This feature searched existing text transcripts; it was not a video editing or media rendering system.</li>
-</ul>
+</ul></details>
 <div className="tags"><span className="tag">Embeddings</span><span className="tag">Elasticsearch</span><span className="tag">Python</span>
 </div>
 </article>
 <article className="projectcard">
 <h3>Workflow orchestration</h3>
 <p>A shared service connected model output to user tasks.</p>
-<ul>
+<details className="detailtoggle"><summary>Technical details</summary><ul>
 <li>Routed FAQs, surveys, callbacks and configured workflow paths.</li>
 <li>Integrated Google Sheets and stored conversation logs for traceability.</li>
 <li>Handled exceptions and maintained conversation context across requests.</li>
-</ul>
+</ul></details>
 <div className="tags"><span className="tag">Django REST</span><span className="tag">Google Sheets</span><span className="tag">Redis</span>
 </div>
 </article>
@@ -149,27 +138,27 @@ export default function IndustryProjects() {
 </section>
 <section className="case" id="documents">
 <h2>Document intelligence and content processing</h2>
-<p>The platform supported structured and unstructured documents, questions and automated content processing.</p>
+<p>Extract, summarize and index documents.</p>
 <div className="grid2">
 <article className="projectcard">
 <h3>Ingestion and extraction</h3>
 <p>Knowledge base and document processing.</p>
-<ul>
+<details className="detailtoggle"><summary>Technical details</summary><ul>
 <li>Processed uploaded documents, FAQs and structured content for retrieval workflows.</li>
 <li>Used chunking and metadata to prepare content for searchable indexes.</li>
 <li>Integrated document extraction workflows for PDFs, Word and Excel files with GPT 4o.</li>
-</ul>
+</ul></details>
 <div className="tags"><span className="tag">Haystack</span><span className="tag">OpenAI</span><span className="tag">Document extraction</span>
 </div>
 </article>
 <article className="projectcard">
 <h3>Summarization and classification</h3>
 <p>Text analysis and FAQ generation.</p>
-<ul>
+<details className="detailtoggle"><summary>Technical details</summary><ul>
 <li>Integrated summarization with a BART model and sentiment classification.</li>
 <li>Supported FAQ generation, administrative review and approval.</li>
 <li>Compared generated answers against reference answers using cosine similarity in one evaluation workflow.</li>
-</ul>
+</ul></details>
 <div className="tags"><span className="tag">Transformers</span><span className="tag">BART</span><span className="tag">Embeddings</span>
 </div>
 </article>
@@ -177,27 +166,27 @@ export default function IndustryProjects() {
 </section>
 <section className="case" id="evaluation">
 <h2>Quality, operations and platform administration</h2>
-<p>The broader system required dependable services, measurable conversation quality and operational visibility.</p>
+<p>Evaluation, escalation and operational reporting.</p>
 <div className="grid2">
 <article className="projectcard">
 <h3>Email automation and response evaluation</h3>
 <p>Support workflows for incoming messages.</p>
-<ul>
+<details className="detailtoggle"><summary>Technical details</summary><ul>
 <li>Retrieved unread Gmail messages and applied sentiment analysis, FAQ retrieval or configured generation prompts.</li>
 <li>Generated draft responses and evaluated them before proceeding; escalated unsuitable responses for human review.</li>
 <li>Used notification and transcript workflows to support human agents.</li>
-</ul>
+</ul></details>
 <div className="tags"><span className="tag">Gmail</span><span className="tag">LLM APIs</span><span className="tag">Sentiment analysis</span>
 </div>
 </article>
 <article className="projectcard">
 <h3>Reporting and reliability</h3>
 <p>Operational data and asynchronous services.</p>
-<ul>
+<details className="detailtoggle"><summary>Technical details</summary><ul>
 <li>Contributed to usage reports covering conversations, duration, failed intents, feedback, handoff and billing.</li>
 <li>Supported exports, scheduled tasks and email reporting using Celery and cloud storage services.</li>
 <li>Worked with Excel driven Dialogflow CX agent configuration, validation, versioning and deployment environments.</li>
-</ul>
+</ul></details>
 <div className="tags"><span className="tag">Celery</span><span className="tag">Redis</span><span className="tag">MySQL</span><span className="tag">Cloud services</span>
 </div>
 </article>
@@ -205,7 +194,7 @@ export default function IndustryProjects() {
 </section>
 <section className="case" id="additional">
 <h2>Other professional projects</h2>
-<p>Additional work spanning business applications, process automation and academic analytics.</p>
+<p>Backend applications, automation and analytics.</p>
 <div className="pagegrid" style={{ marginTop: 20 }}>
 <article className="projectcard">
 <p className="eyebrow">Mar to Aug 2025</p>
@@ -252,7 +241,7 @@ export default function IndustryProjects() {
 <div>
 <p className="eyebrow">Contact</p>
 <h2>Let’s connect.</h2>
-<p>I’m interested in opportunities across applied AI, analytics engineering, data science and business intelligence.</p>
+<p>Applied AI, engineering and analytics.</p>
 </div>
 <div className="actions">
 <a href="mailto:atleenjose@gmail.com" className="btn primary">Email me <span aria-hidden="true">→</span>
