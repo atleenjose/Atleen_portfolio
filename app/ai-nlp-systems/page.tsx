@@ -1,458 +1,271 @@
-"use client";
-
-import { useState, useEffect } from "react";
 import Link from "next/link";
 
-interface ChatMessage {
-  sender: "user" | "ai";
-  text: string;
-}
-
-interface Project {
-  id: number;
-  name: string;
-  domain: string;
-  dates: string;
-  shortDesc: string;
-  details: string;
-  architectureImg?: string;
-  architectureNote?: string;
-}
-
-export default function AiNlpSystemsPage() {
-  // Chat state
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
-  const [input, setInput] = useState("");
-
-  const [selectedIntro, setSelectedIntro] = useState<"whoami" | "how" | null>(null);
-
-  const [zoomedImage, setZoomedImage] = useState<string | null>(null);
-const [zoomOrigin, setZoomOrigin] = useState<{ x: number; y: number }>({ x: 50, y: 50 });
-
-  const handleSend = () => {
-    if (!input.trim()) return;
-
-    setMessages((prev) => [
-      ...prev,
-      { sender: "user", text: input },
-      { sender: "ai", text: "This is a placeholder response from the AI chatbot." },
-    ]);
-
-    setInput("");
-  };
-
-  // Projects
-  const [projects] = useState<Project[]>([
-    {
-        id: 0,
-        name: "CEHD - Temple University",
-        domain: "Academic Data Analytics",
-        dates: "10/2025 – Present",
-        shortDesc: "Data analysis and visualization for academic and administrative reporting.",
-        details: `
-    - Performed data cleaning, validation, and transformation for institutional datasets
-    - Created dashboards and reports using Tableau Desktop and Tableau Prep
-    - Supported academic and administrative teams with data-driven insights
-    - Technologies: Excel, Tableau Desktop, Tableau Prep, IBM Cognos Analytics, SQL
-        `,
-    },
-    {
-      id: 1,
-      name: "Simelabs",
-      domain: "HR Chatbot",
-      dates: "03/2025 – 08/2025",
-      shortDesc: "Rasa AI-powered WhatsApp chatbot for HR support.",
-      details: `
-- Deployed Rasa conversational AI with custom NLU models and advanced context handling
-- Developed high-performance Python backend infrastructure
-- Integrated WhatsApp Business API
-- Technologies: Python, Rasa, Redis
-      `,
-    architectureImg: "/Altanfeethi.png",
-    },
-    {
-      id: 2,
-      name: "Simelabs",
-      domain: "Conversational AI Platform",
-      dates: "01/2023 – 08/2025",
-      shortDesc: "Multilingual AI chatbots on Oxylym platform.",
-      details: `
-- Built scalable backend supporting web, voice, WhatsApp, Slack, email
-- Context-aware AI with real-time human handoff via WebSocket
-- Text analysis using NLP; integrated with Elasticsearch & Haystack
-- Technologies: Dialogflow CX, OpenAI, Django REST, MySQL, Redis, Docker, Celery, AWS Lambda
-      `,
-        architectureImg: "/OxylymArch.png",
-    },
-    {
-      id: 3,
-      name: "Simelabs",
-      domain: "Analytics Dashboard",
-      dates: "10/2022 – 12/2022",
-      shortDesc: "Admin dashboard for customer platform management.",
-      details: `
-- Managed data from Corob Cloud
-- PostgreSQL for complex data modeling and queries
-- Background task processing with Celery
-- Technologies: Django Rest Framework, PostgreSQL, Celery
-      `,
-    architectureNote: `
-This project focused on analytics and reporting workflows rather than a complex distributed system architecture.
-
-Project scope included:
-• Aggregating customer usage data from cloud services
-• Designing REST APIs for analytics consumption
-• PostgreSQL-based data modeling and complex querying
-• Background data aggregation and scheduled jobs using Celery
-• Delivering actionable insights through an admin dashboard
-
-The primary goal was to provide visibility into platform usage and support operational decision-making.
-  `,
-    },
-    {
-      id: 4,
-      name: "Simelabs",
-      domain: "Structures Data SEO- Data Processing",
-      dates: "08/2023 – 09/2023",
-      shortDesc: "Ingested query files using web scraping.",
-      details: `
-- Integrated APIs with database models
-- Implemented optimized database schemas
-- Technologies: Django Rest Framework, Celery
-      `,
-    architectureNote: `
-This project focused on building a reliable data ingestion and processing pipeline rather than a visual system architecture.
-
-Project scope included:
-• File-based ingestion of structured query data
-• Web scraping for extracting SEO-related information
-• API integration for data enrichment
-• Database schema design for efficient storage and retrieval
-• Asynchronous task handling using Celery
-
-The primary goal was to ensure scalability, accuracy, and reliability of SEO data processing workflows.
-  `,
-    },
-    {
-      id: 5,
-      name: "Simelabs",
-      domain: "E-commerce App",
-      dates: "01/2022 – 10/2022",
-      shortDesc: "Android app for bulk procurement.",
-      details: `
-- Implemented business logic and database architecture
-- Built server-side workflows for bulk ordering and procurement
-- Integrated Twilio for communication services
-- Technologies: Django REST Framework, Celery, Twilio
-      `,
-    architectureNote: `
-    This project focused primarily on backend business logic and transactional workflows rather than a standalone system architecture.
-
-Key focus areas included:
-• Order lifecycle management
-• Bulk pricing logic
-• Database schema design
-• Asynchronous processing using Celery for Itentory updates and order processing
-• Communication workflows using Twilio
-  `,
-    },
-  ]);
-
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-
-  
-
-  useEffect(() => {
-    if (!selectedProject) {
-      setZoomedImage(null);
-    }
-  }, [selectedProject]);
-
+export default function IndustryProjects() {
   return (
-    <main className="min-h-screen bg-gray-50 p-8">
-      {/* Header */}
-      <section className="max-w-4xl mx-auto mb-12 text-center">
-        <h1 className="text-5xl font-extrabold mb-4 text-gray-900 tracking-tight">AI, NLP, Analytics and Data Projects</h1>
-
-        {/* Resume & GitHub */}
-      <section className="max-w-4xl mx-auto flex flex-col md:flex-row justify-center gap-6 mb-12">
-        <a
-          href="/Resume_AtleenJose.pdf"
-          target="_blank"
-          className="w-50 px-8 py-2 bg-white text-gray-900 border border-gray-300
-hover:bg-gray-100
- rounded-lg 
-           font-mono text-sm uppercase tracking-wider
-           hover:bg-black shadow-md hover:shadow-lg 
-           transition-all duration-300 flex items-center justify-center"
-        >
-          View Resume
-        </a>
-        <a
-          href="https://github.com/atleenjose"
-          target="_blank"
-          className="w-50 px-8 py-2 bg-white text-gray-900 border border-gray-300
-hover:bg-gray-100
- rounded-lg 
-           font-mono text-sm uppercase tracking-wider
-           hover:bg-black shadow-md hover:shadow-lg 
-           transition-all duration-300 flex items-center justify-center"
-        >
-          GitHub Profile
-        </a>
-      </section>
-
-        <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-          Explore my professional experience, projects, and skills in Artificial Intelligence and Natural Language Processing, Analytics, Backend Engineering, Data pipelines and Systems.
-        </p>
-      </section>
-
-    {/* Chatbot Introduction */}
-{/* <section className="max-w-2xl mx-auto mb-6 text-center"> */}
-  {/* <h2 className="text-3xl font-bold text-gray-900 mb-3">
-    Meet <span className="text-gray-800 border-b-2 border-gray-900 animate-pulse">BurgerAI</span> 🤖
-  </h2> */}
-
-  {/* Buttons */}
-  {/* <section className="max-w-4xl mx-auto flex flex-col md:flex-row justify-center gap-6 mb-12">
-    <button
-      onClick={() => setSelectedIntro("whoami")}
-      className="w-50 px-8 py-2 bg-white text-gray-900 border border-gray-300
-hover:bg-gray-100
- rounded-lg 
-           font-mono text-sm uppercase tracking-wider
-           hover:bg-black shadow-md hover:shadow-lg 
-           transition-all duration-300 flex items-center justify-center"
-        >
-      Who am I
-    </button>
-    <button
-      onClick={() => setSelectedIntro("how")}
-      className="w-50 px-8 py-2 bg-white text-gray-900 border border-gray-300
-hover:bg-gray-100
- rounded-lg 
-           font-mono text-sm uppercase tracking-wider
-           hover:bg-black shadow-md hover:shadow-lg 
-           transition-all duration-300 flex items-center justify-center"
-        >
-      How I am Made
-    </button>
-  </section>
-</section> */}
-
-{/* Intro Modal */}
-{/* {selectedIntro && (
-  <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-    <div className="bg-white rounded-2xl max-w-xl w-full p-8 relative shadow-2xl overflow-y-auto max-h-[90vh]">
-      <button
-  onClick={() => {
-setSelectedIntro(null);
-  setSelectedProject(null);
-  setZoomedImage(null); 
-}} */}
-{/* 
-  className="absolute top-4 right-4 text-gray-500 hover:text-gray-900 font-bold text-2xl"
->
-  ×
-</button>
-
-
-      {selectedIntro === "whoami" && (
-        <>
-          <h3 className="text-2xl font-bold mb-2">Who am I?</h3>
-          <p className="text-gray-700 text-base leading-relaxed">
-            I am an interactive AI assistant that Atleen built to showcase her AI & NLP expertise. I am named after Atleen's first dog 🐶. Atleen always wanted to name something after Burger, and so this AI chatbot helps you ask questions about Atleen.  
-            You can ask anything about Atleen's experience, projects, or professional journey. I know a lot about Atleen!
-          </p>
-          <div className="mt-4 h-100 bg-gray-100 flex items-center justify-center rounded text-gray-400 text-sm">
-            <div className="mt-4">
-  <img
-    src="/Burger.jpeg"
-    alt="Burger Image"
-    className="w-full h-auto rounded shadow-md"
-  />
+<div className="portfolio">
+<header className="nav">
+<div className="shell navinner">
+<Link href="/" className="wordmark"><span className="monogram" aria-hidden="true">aj</span> Atleen Jose</Link>
+<nav className="navlinks" aria-label="Main navigation">
+<Link href="/#work">Work</Link>
+<Link href="/#profile">Profile</Link>
+<Link href="/#experience">Experience</Link>
+<Link href="/credentials">Credentials</Link>
+<Link href="/#contact">Contact</Link>
+<a className="navresume" href="/Resume_AtleenJose.pdf" target="_blank" rel="noopener noreferrer">Resume →</a>
+</nav>
 </div>
-          </div>
-        </> */}
-      {/* )} */}
-{/* 
-      {selectedIntro === "how" && (
-        <>
-          <h3 className="text-2xl font-bold mb-2">How I am Made</h3>
-          <p className="text-gray-700 text-base leading-relaxed mb-4">
-            BurgerAI is built using a combination of technologies and pipelines to answer your questions intelligently:
-          </p>
-
-          <ul className="list-disc list-inside text-gray-700 space-y-2 mb-4">
-            <li>Answers from a <span className="font-semibold">CSV file of predefined questions & answers</span></li>
-            <li>If no answer found, queries go to <span className="font-semibold">Ollama</span> with context from my resume document</li>
-            <li>Architecture: React + Next.js frontend, Tailwind CSS for UI, modal-based interaction, state-managed with React hooks</li>
-            <li>Designed for an interactive, portfolio-friendly experience</li>
-          </ul>
-
-          <div className="mt-4 h-200 bg-gray-100 flex items-center justify-center rounded text-gray-400 text-sm">
-            <div className="mt-4">
-  <img
-    src="/BurgerAI Arch.png"
-    alt="BurgerAI Architecture"
-    className="w-full h-auto rounded shadow-md"
-  />
+</header>
+<main className="shell">
+<section className="subhero">
+<Link className="back" href="/#work">← Back to selected work</Link>
+<p className="eyebrow">Industry experience · Sinergia Media Labs</p>
+<h1>Conversational AI, voice and intelligent backend systems.</h1>
+<p className="lead">A technical overview of the systems I contributed to as a software engineer. The main platform connected conversational channels with knowledge retrieval, workflow automation and operational analytics.</p>
+<div className="info">
+<div><b>Role</b><span>Software Engineer</span>
 </div>
-          </div>
-        </>
-      )}
-    </div>
-  </div> */}
-{/* )} */}
-
-
-      {/* Chatbot */}
-      {/* <section className="max-w-2xl mx-auto bg-white rounded-2xl shadow-lg p-6 mb-10">
-        <h2 className="text-2xl font-semibold mb-3 text-gray-900">Ask BurgerAI</h2>
-        <div className="flex flex-col gap-2 h-60 overflow-y-auto mb-3 border border-gray-300 p-3 rounded bg-gray-50">
-          {messages.length === 0 && (
-            <p className="text-gray-400 text-center mt-20 text-sm">
-              Ask about me here...
-            </p>
-          )}
-          {messages.map((msg, idx) => (
-            <div
-              key={idx}
-              className={`p-2 rounded-md max-w-[70%] text-sm ${
-                msg.sender === "user"
-                  ? "bg-gray-900 text-white self-end"
-                  : "bg-gray-200 text-gray-900 self-start"
-              }`}
-            >
-              {msg.text}
-            </div>
-          ))}
-        </div>
-        <div className="flex gap-2">
-          <input
-            type="text"
-            className="flex-1 border border-gray-300 rounded px-3 py-1 text-sm focus:outline-none focus:ring-1 focus:ring-gray-900"
-            placeholder="Ask about my professional experiences..."
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && handleSend()}
-          />
-          <button
-            onClick={handleSend}
-            className="px-3 py-1 bg-gray-900 text-white rounded hover:bg-black text-sm font-semibold transition-all duration-300"
-          >
-            Send
-          </button>
-        </div>
-      </section> */}
-
-      {/* Projects */}
-      <section className="max-w-4xl mx-auto mb-12">
-        <h2 className="text-3xl font-semibold mb-6 text-gray-900">Projects</h2>
-        <div className="flex flex-col gap-8">
-          {projects.map((project) => (
-            <div
-              key={project.id}
-              className="bg-white rounded-2xl shadow-lg p-8 transform transition-transform duration-300 hover:-translate-y-2 hover:shadow-2xl"
-            >
-              <h3 className="text-2xl font-bold mb-1 text-gray-900">{project.name}</h3>
-              <p className="text-gray-500 font-bold text-base mb-1">{project.domain}</p>
-              <p className="text-gray-400 text-sm mb-4">{project.dates}</p>
-              <p className="text-gray-700 text-lg mb-6">{project.shortDesc}</p>
-              <button
-                onClick={() => setSelectedProject(project)}
-                className="px-6 py-2 bg-gray-900 text-white rounded-lg hover:bg-black font-semibold shadow-md hover:shadow-lg transition-all duration-300"
-              >
-                View Details
-              </button>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Modal */}
-      {selectedProject && (
-        <div
-  className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 animate-fadeIn"
-  onClick={() => setSelectedProject(null)}
->
-          <div
-  className="bg-white rounded-2xl max-w-xl w-full p-8 relative shadow-2xl transform transition-transform duration-300 scale-95 animate-scaleUp overflow-y-auto max-h-[90vh]"
-  onClick={(e) => e.stopPropagation()}
->
-
-            <button
-  onClick={() => {
-    setSelectedProject(null);
-    setZoomedImage(null);
-  }}
-  className="absolute top-4 right-4 text-gray-500 hover:text-gray-900 font-bold text-2xl"
->
-  ×
-</button>
-
-            <h3 className="text-2xl font-bold mb-2">{selectedProject.name}</h3>
-            <p className="text-gray-500 text-base mb-2">{selectedProject.domain}</p>
-            <p className="text-gray-400 text-sm mb-4">{selectedProject.dates}</p>
-            <pre className="text-gray-700 text-base whitespace-pre-wrap leading-relaxed">{selectedProject.details}</pre>
-            {selectedProject.architectureImg ? (
-  <div className="mt-6">
-    <h4 className="text-sm font-semibold text-gray-500 mb-2">
-      Architecture Diagram
-    </h4>
-<img
-  src={selectedProject.architectureImg}
-  alt={`${selectedProject.name} architecture`}
-  className="w-full rounded-lg shadow-md border cursor-pointer"
-  onClick={() => setZoomedImage(selectedProject.architectureImg ?? null)}
-/>
-
-  </div>
-) : selectedProject.architectureNote ? (
-  <div className="mt-6">
-    <h4 className="text-sm font-semibold text-gray-500 mb-4">
-      Project Focus
-    </h4>
-    <pre className="text-gray-700 text-base whitespace-pre-wrap leading-relaxed">
-      {selectedProject.architectureNote}
-    </pre>
-  </div>
-) : (
-  <p className="mt-6 text-sm text-gray-500 italic">
-    This project focused on analytics and reporting rather than system architecture.
-  </p>
-)}
-
-    {/* Zoomed Image Modal */}
-{zoomedImage && (
-  <div
-    className="fixed inset-0 bg-black bg-opacity-90 z-[60] flex items-center justify-center"
-    onClick={() => setZoomedImage(null)}
-  >
-    <img
-      src={zoomedImage}
-      alt="Architecture Diagram"
-      className="max-w-full max-h-full object-contain"
-      onClick={(e) => e.stopPropagation()}
-    />
-  </div>
-)}
-
-          </div>
-        </div>
-      )}
-
-      {/* Back Button */}
-      <section className="max-w-4xl mx-auto mt-10 text-center">
-        <Link href="/">
-          <button className="px-6 py-3 bg-gray-900 text-white rounded-lg hover:bg-black font-semibold shadow-md hover:shadow-lg transition-all duration-300">
-            Back to Home
-          </button>
-        </Link>
-      </section>
-    </main>
+<div><b>Platform experience</b><span>Jan 2023 to Aug 2025</span>
+</div>
+<div><b>Core stack</b><span>Python · Django REST · NLP</span>
+</div>
+</div>
+<nav className="jumplink" aria-label="Case study topics">
+<a href="#voice">Voice &amp; channels</a>
+<a href="#retrieval">Retrieval &amp; LLMs</a>
+<a href="#documents">Document intelligence</a>
+<a href="#evaluation">Quality &amp; operations</a>
+<a href="#additional">Other industry projects</a>
+</nav>
+</section>
+<section className="case" id="voice">
+<h2>Voice AI and multilingual channels</h2>
+<p>The platform supported conversational experiences across multiple channels. The voice workflow connected telephony events and speech recognition with conversational state and response delivery.</p>
+<div className="arch">
+<div className="archlabel">Conceptual voice processing flow</div>
+<div className="archrow">
+<div className="archnode"><b>01 · Input</b><small>Call or message</small>
+</div>
+<div className="archnode"><b>02 · Recognition</b><small>Speech recognition / language detection</small>
+</div>
+<div className="archnode"><b>03 · Conversation</b><small>Session context, intent and retrieval</small>
+</div>
+<div className="archnode"><b>04 · Response</b><small>Text to speech or channel message</small>
+</div>
+</div>
+<p className="archnote">This diagram explains the workflow at a high level, not the internal deployment architecture.</p>
+</div>
+<div className="actions">
+<a href="/OxylymArch.png" target="_blank" rel="noopener noreferrer" className="textlink">View existing platform architecture →</a>
+</div>
+<div className="grid2">
+<article className="projectcard">
+<h3>Speech recognition and spoken responses</h3>
+<p>Voice integration using telephony webhooks.</p>
+<ul>
+<li>Received recognized speech through Vonage/Nexmo Voice API callbacks and converted spoken input into text for downstream processing.</li>
+<li>Sent responses back as spoken audio using telephony text to speech instructions, including SSML where configured.</li>
+<li>Maintained conversation turns, supported keypad input, and handled silence, retries and fallback behavior.</li>
+</ul>
+<div className="tags"><span className="tag">Vonage Voice API</span><span className="tag">Dialogflow CX</span><span className="tag">Python</span><span className="tag">Redis</span>
+</div>
+</article>
+<article className="projectcard">
+<h3>WhatsApp and multilingual chat</h3>
+<p>Channel integrations with contextual conversation handling.</p>
+<ul>
+<li>Worked with Twilio and other WhatsApp integrations, template messages and session identifiers.</li>
+<li>Detected user language, translated messages where required and routed requests into Dialogflow CX.</li>
+<li>Supported web, Slack and email channel workflows alongside WhatsApp. Human escalation and transcript retrieval provided continuity across automated and human support.</li>
+</ul>
+<div className="tags"><span className="tag">Twilio</span><span className="tag">Google Cloud Translation</span><span className="tag">WebSocket</span>
+</div>
+</article>
+</div>
+</section>
+<section className="case" id="retrieval">
+<h2>Search, retrieval and LLM applications</h2>
+<p>Several workflows used vector search, contextual prompting and knowledge retrieval to answer questions from approved content rather than relying only on predefined intents.</p>
+<div className="arch">
+<div className="archlabel">Conceptual retrieval flow</div>
+<div className="archrow">
+<div className="archnode"><b>01 · Sources</b><small>FAQs, documents, websites and transcripts</small>
+</div>
+<div className="archnode"><b>02 · Index</b><small>Clean and chunk text; compute embeddings</small>
+</div>
+<div className="archnode"><b>03 · Retrieve</b><small>Similarity search and filters</small>
+</div>
+<div className="archnode"><b>04 · Respond</b><small>Grounded answer or relevant source</small>
+</div>
+</div>
+<p className="archnote">Retrieval strategies differed by use case. This is a simplified representation.</p>
+</div>
+<div className="grid2">
+<article className="projectcard">
+<h3>Semantic retrieval</h3>
+<p>Built around document or FAQ similarity search.</p>
+<ul>
+<li>Used Haystack embedding retrievers and dense passage retrieval, with metadata filtering, top k results and score thresholds.</li>
+<li>Worked with Sentence Transformer and DPR encoders in different retrieval workflows, including 384 and 768 dimension embeddings. Local model assets included all-MiniLM-L6-v2.</li>
+<li>Used extractive question answering and FAQ retrieval. One document workflow used 200 word chunks with a 10 word overlap.</li>
+</ul>
+<div className="tags"><span className="tag">Haystack</span><span className="tag">Sentence Transformers</span><span className="tag">DPR</span><span className="tag">Elasticsearch</span>
+</div>
+</article>
+<article className="projectcard">
+<h3>Web and conversational RAG</h3>
+<p>Retrieval from indexed website content.</p>
+<ul>
+<li>Ingested pages from sitemaps and allowed domains, extracted text, chunked content and indexed embeddings in Elasticsearch.</li>
+<li>Integrated OpenAI text-embedding-ada-002 and LangChain conversational retrieval with configured prompts and limited conversation history.</li>
+<li>Returned relevant sources, used uncertainty instructions and evaluated responses where applicable.</li>
+</ul>
+<div className="tags"><span className="tag">OpenAI</span><span className="tag">LangChain</span><span className="tag">Elasticsearch</span><span className="tag">Redis</span>
+</div>
+</article>
+<article className="projectcard">
+<h3>Transcript search</h3>
+<p>Semantic search over indexed video transcripts.</p>
+<ul>
+<li>Retrieved relevant transcript segments through vector similarity search and returned associated video links.</li>
+<li>Connected search responses to the conversational webhook.</li>
+<li>This feature searched existing text transcripts; it was not a video editing or media rendering system.</li>
+</ul>
+<div className="tags"><span className="tag">Embeddings</span><span className="tag">Elasticsearch</span><span className="tag">Python</span>
+</div>
+</article>
+<article className="projectcard">
+<h3>Workflow orchestration</h3>
+<p>A shared service connected model output to user tasks.</p>
+<ul>
+<li>Routed FAQs, surveys, callbacks and configured workflow paths.</li>
+<li>Integrated Google Sheets and stored conversation logs for traceability.</li>
+<li>Handled exceptions and maintained conversation context across requests.</li>
+</ul>
+<div className="tags"><span className="tag">Django REST</span><span className="tag">Google Sheets</span><span className="tag">Redis</span>
+</div>
+</article>
+</div>
+</section>
+<section className="case" id="documents">
+<h2>Document intelligence and content processing</h2>
+<p>The platform supported structured and unstructured documents, questions and automated content processing.</p>
+<div className="grid2">
+<article className="projectcard">
+<h3>Ingestion and extraction</h3>
+<p>Knowledge base and document processing.</p>
+<ul>
+<li>Processed uploaded documents, FAQs and structured content for retrieval workflows.</li>
+<li>Used chunking and metadata to prepare content for searchable indexes.</li>
+<li>Integrated document extraction workflows for PDFs, Word and Excel files with GPT 4o.</li>
+</ul>
+<div className="tags"><span className="tag">Haystack</span><span className="tag">OpenAI</span><span className="tag">Document extraction</span>
+</div>
+</article>
+<article className="projectcard">
+<h3>Summarization and classification</h3>
+<p>Text analysis and FAQ generation.</p>
+<ul>
+<li>Integrated summarization with a BART model and sentiment classification.</li>
+<li>Supported FAQ generation, administrative review and approval.</li>
+<li>Compared generated answers against reference answers using cosine similarity in one evaluation workflow.</li>
+</ul>
+<div className="tags"><span className="tag">Transformers</span><span className="tag">BART</span><span className="tag">Embeddings</span>
+</div>
+</article>
+</div>
+</section>
+<section className="case" id="evaluation">
+<h2>Quality, operations and platform administration</h2>
+<p>The broader system required dependable services, measurable conversation quality and operational visibility.</p>
+<div className="grid2">
+<article className="projectcard">
+<h3>Email automation and response evaluation</h3>
+<p>Support workflows for incoming messages.</p>
+<ul>
+<li>Retrieved unread Gmail messages and applied sentiment analysis, FAQ retrieval or configured generation prompts.</li>
+<li>Generated draft responses and evaluated them before proceeding; escalated unsuitable responses for human review.</li>
+<li>Used notification and transcript workflows to support human agents.</li>
+</ul>
+<div className="tags"><span className="tag">Gmail</span><span className="tag">LLM APIs</span><span className="tag">Sentiment analysis</span>
+</div>
+</article>
+<article className="projectcard">
+<h3>Reporting and reliability</h3>
+<p>Operational data and asynchronous services.</p>
+<ul>
+<li>Contributed to usage reports covering conversations, duration, failed intents, feedback, handoff and billing.</li>
+<li>Supported exports, scheduled tasks and email reporting using Celery and cloud storage services.</li>
+<li>Worked with Excel driven Dialogflow CX agent configuration, validation, versioning and deployment environments.</li>
+</ul>
+<div className="tags"><span className="tag">Celery</span><span className="tag">Redis</span><span className="tag">MySQL</span><span className="tag">Cloud services</span>
+</div>
+</article>
+</div>
+</section>
+<section className="case" id="additional">
+<h2>Other professional projects</h2>
+<p>Additional work spanning business applications, process automation and academic analytics.</p>
+<div className="pagegrid" style={{ marginTop: 20 }}>
+<article className="projectcard">
+<p className="eyebrow">Mar to Aug 2025</p>
+<h3>HR chatbot</h3>
+<p>Rasa based WhatsApp support bot with custom NLU, contextual conversation logic, Python backend and Redis.</p>
+<div className="tags"><span className="tag">Rasa</span><span className="tag">WhatsApp</span><span className="tag">Redis</span>
+</div>
+<a href="/Altanfeethi.png" className="textlink" target="_blank" rel="noopener noreferrer">Existing architecture diagram →</a>
+</article>
+<article className="projectcard">
+<p className="eyebrow">Aug to Sep 2023</p>
+<h3>Structured SEO data processing</h3>
+<p>File ingestion, web scraping, API enrichment, database schema design and asynchronous processing.</p>
+<div className="tags"><span className="tag">Django REST</span><span className="tag">Celery</span>
+</div>
+</article>
+<article className="projectcard">
+<p className="eyebrow">Oct to Dec 2022</p>
+<h3>Customer analytics dashboard</h3>
+<p>Cloud usage aggregation, PostgreSQL data modeling, REST APIs and scheduled background processing for admin reporting.</p>
+<div className="tags"><span className="tag">PostgreSQL</span><span className="tag">Django REST</span><span className="tag">Celery</span>
+</div>
+</article>
+<article className="projectcard">
+<p className="eyebrow">Jan to Oct 2022</p>
+<h3>E-commerce backend</h3>
+<p>Bulk procurement, order lifecycle, pricing logic, transactional data modeling and communication through Twilio.</p>
+<div className="tags"><span className="tag">Django REST</span><span className="tag">Celery</span><span className="tag">Twilio</span>
+</div>
+</article>
+<article className="projectcard">
+<p className="eyebrow">Oct 2025 to present</p>
+<h3>CEHD academic analytics</h3>
+<p>Institutional data cleaning, reconciliation, Tableau Prep transformations, dashboards and academic reporting.</p>
+<div className="tags"><span className="tag">Tableau</span><span className="tag">SQL</span><span className="tag">Excel</span>
+</div>
+<Link href="/analytics" className="textlink">View dashboards <span aria-hidden="true">→</span>
+</Link>
+</article>
+</div>
+<div className="note">This portfolio describes project features and engineering contributions at a high level. Proprietary source code, customer data and private configuration are not shared.</div>
+</section>
+<section className="contact" id="contact">
+<div>
+<p className="eyebrow">Contact</p>
+<h2>Let’s connect.</h2>
+<p>I’m interested in opportunities across applied AI, analytics engineering, data science and business intelligence.</p>
+</div>
+<div className="actions">
+<a href="mailto:atleenjose@gmail.com" className="btn primary">Email me <span aria-hidden="true">→</span>
+</a>
+<a href="https://www.linkedin.com/in/atleen-jose-1603/" className="btn">LinkedIn <span aria-hidden="true">→</span>
+</a>
+</div>
+</section>
+</main>
+<footer className="footer">
+<div className="shell footerinner"><span>© 2026 Atleen Jose</span><span>Philadelphia, Pennsylvania · <a href="https://github.com/atleenjose">GitHub</a> · <a href="https://www.linkedin.com/in/atleen-jose-1603/">LinkedIn</a></span>
+</div>
+</footer>
+</div>
   );
 }
-
-
-
