@@ -47,6 +47,25 @@ export default function Home() {
               <Link href="/ai-nlp-systems" className="btn primary">View case study <span aria-hidden="true">→</span></Link>
             </div>
           </article>
+          <div className="sectionhead" style={{marginTop:32,marginBottom:12}}>
+            <div><h2>AI performance &amp; evaluation</h2></div>
+            <Link href="/analytics/chatbot-analytics" className="textlink">AI Model Performance dashboard →</Link>
+          </div>
+          <div className="grid3 project-grid">
+            <article className="projectcard accent-violet">
+              <div className="projectvisual imagevisual"><Image src="/images/chatbot_knn.png" alt="Chatbot conversation cost prediction results" width={1200} height={760}/></div>
+              <div className="cardbody"><h3>Predicting chatbot conversation cost</h3><p>KNN regression on early conversation signals to estimate total AI spend.</p><div className="tags"><span className="tag">KNN regression</span><span className="tag">Cost analysis</span></div><Link href="/data-ml-projects/chatbot-cost-knn" className="textlink">View project &amp; notebook →</Link></div>
+            </article>
+            <article className="projectcard accent-cyan">
+              <div className="projectvisual imagevisual"><Image src="/images/classification.png" alt="Chatbot classification model evaluation" width={1200} height={760}/></div>
+              <div className="cardbody"><h3>Predicting chatbot conversation success</h3><p>Compare KNN, logistic regression, LDA and QDA on simulated chatbot interactions.</p><div className="tags"><span className="tag">Classification</span><span className="tag">Precision, recall, F1</span></div><Link href="/data-ml-projects/chatbot-satisfaction-classification" className="textlink">View project &amp; notebook →</Link></div>
+            </article>
+            <article className="projectcard accent-blue">
+              <div className="projectvisual imagevisual"><Image src="/images/knowledge_optimization.png" alt="Knowledge base optimization model visualization" width={1200} height={760}/></div>
+              <div className="cardbody"><h3>AI knowledge base optimization</h3><p>Random Forest and feature importance to understand query success and retrieval gaps.</p><div className="tags"><span className="tag">Random Forest</span><span className="tag">Retrieval analysis</span></div><Link href="/data-ml-projects/ai-knowledge-base-optimization" className="textlink">View project &amp; notebook →</Link></div>
+            </article>
+          </div>
+          <div className="sectionhead" style={{marginTop:32,marginBottom:12}}><h2>More projects</h2><Link href="/data-ml-projects" className="textlink">Browse all data &amp; ML projects →</Link></div>
           <div className="grid3 project-grid">
             <article className="projectcard accent-violet">
               <div className="projectvisual metric-visual"><div className="visualtitle">Numerical answer accuracy</div><div className="bigmetric">10% <span>→</span> 50%</div><div className="metricrow"><span>Baseline</span><div className="meter"><i className="base"/></div><strong>10%</strong></div><div className="metricrow"><span>With context</span><div className="meter"><i className="context"/></div><strong>50%</strong></div><div className="tiny">10 question evaluation</div></div>
@@ -69,7 +88,7 @@ export default function Home() {
               <div className="cardbody"><h3>Business intelligence</h3><p>Dashboard design, data validation and reporting.</p><div className="tags"><span className="tag">Tableau</span><span className="tag">Power BI</span></div><Link href="/analytics" className="textlink">View dashboards →</Link></div>
             </article>
             <article className="projectcard accent-blue">
-              <div className="projectvisual imagevisual"><Image src="/images/knowledge_optimization.png" alt="Random Forest knowledge base optimization visualization" width={1042} height={674}/></div>
+              <div className="projectvisual imagevisual"><Image src="/images/ny-collisions-injury-prediction.webp" alt="Motor vehicle collision injury prediction project" width={1200} height={760}/></div>
               <div className="cardbody"><h3>Machine learning</h3><p>Prediction, classification and model evaluation.</p><div className="tags"><span className="tag">Python</span><span className="tag">scikit-learn</span></div><Link href="/data-ml-projects" className="textlink">View all projects →</Link></div>
             </article>
           </div>
